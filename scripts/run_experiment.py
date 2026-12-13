@@ -28,7 +28,7 @@ from src.train import predict_scaled, set_seed, train_model  # noqa: E402
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="transformer", choices=["transformer", "patchtst"])
+    ap.add_argument("--model", default="transformer", choices=["transformer", "patchtst", "lstnet"])
     ap.add_argument("--config", default=str(ROOT / "configs" / "default.json"))
     ap.add_argument("--seeds", type=int, nargs="*", default=None)
     ap.add_argument("--max-epochs", type=int, default=None)

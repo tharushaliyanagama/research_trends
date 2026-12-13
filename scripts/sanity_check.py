@@ -20,13 +20,13 @@ from src.train import set_seed, train_model  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="transformer", choices=["transformer", "patchtst"])
+    ap.add_argument("--model", default="transformer", choices=["transformer", "patchtst", "lstnet"])
     ap.add_argument("--config", default=str(ROOT / "configs" / "default.json"))
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     cfg["training"].update({"max_epochs": 300, "patience": 300, "lr_patience": 300, "batch_size": 10})
-    for section in ("transformer", "patchtst"):
+    for section in ("transformer", "patchtst", "lstnet"):
         cfg[section]["dropout"] = 0.0
     device = "cuda" if torch.cuda.is_available() else "cpu"
     series, _ = load_series(cfg, ROOT)
