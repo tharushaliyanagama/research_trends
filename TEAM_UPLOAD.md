@@ -106,6 +106,75 @@ python scripts/prepare_data.py --team-data ../electricity_processed_data
 ```
 It should print 16,937 / 45 / 46 windows and `windows match=True` for all three splits.
 
+## 5 · LSTNet (after the Transformer parts are merged)
+
+LSTNet goes into the same `transformer` folder, because it uses the same data, training loop and evaluation code. Tharusha pushes the model and training first; Gagani then pushes the evaluation and results.
+
+| Copy this folder's contents into `transformer\` | Who | Branch |
+|---|---|---|
+| `team_upload/lstnet_training_tharusha/transformer` | Tharusha | `lstnet-model-training` |
+| `team_upload/lstnet_evaluation_gagani/transformer` | Gagani | `lstnet-evaluation` |
+
+**Tharusha: LSTNet training**, in `D:\Research Trends\team-repo`:
+```powershell
+git checkout Historical-Comparison
+```
+```powershell
+git pull
+```
+```powershell
+git checkout -b lstnet-model-training
+```
+```powershell
+Copy-Item "D:\Research Trends\transformer-forecasting\team_upload\lstnet_training_tharusha\transformer\*" "transformer\" -Recurse -Force
+```
+```powershell
+git add transformer
+```
+```powershell
+git commit -m "LSTNet: model and training"
+```
+```powershell
+git push -u origin lstnet-model-training
+```
+On GitHub: **Compare & pull request** → base `Historical-Comparison` → **Create** → **Merge**.
+
+**Gagani: LSTNet evaluation** (after Tharusha's LSTNet pull request is merged). First get the new files into the personal repo copy:
+```powershell
+cd D:\research_trends
+```
+```powershell
+git pull
+```
+Then in the team repo:
+```powershell
+cd D:\team-repo
+```
+```powershell
+git checkout Historical-Comparison
+```
+```powershell
+git pull
+```
+```powershell
+git checkout -b lstnet-evaluation
+```
+```powershell
+Copy-Item "D:\research_trends\team_upload\lstnet_evaluation_gagani\transformer\*" "transformer\" -Recurse -Force
+```
+```powershell
+git add transformer
+```
+```powershell
+git commit -m "LSTNet: evaluation and results"
+```
+```powershell
+git push -u origin lstnet-evaluation
+```
+On GitHub: **Compare & pull request** → base `Historical-Comparison` → **Create** → **Merge**.
+
+Check, after both merges: `cd transformer`, then `python scripts/sanity_check.py --model lstnet` should print `PASS`. To retrain: `python scripts/run_experiment.py --model lstnet` (about 2 minutes per seed on the GPU).
+
 ## If something goes wrong
 
 - `git push` is refused with "permission denied" or a 403 error: ask Neelia to add you as a collaborator on the team repo.
