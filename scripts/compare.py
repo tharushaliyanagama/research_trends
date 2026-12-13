@@ -20,7 +20,7 @@ NAMES = {"transformer": "Transformer (load only)", "patchtst": "PatchTST (load o
 
 
 def fmt(series: pd.Series) -> str:
-    if len(series) == 1:
+    if len(series) == 1 or series.std(ddof=1) == 0:
         return f"{series.iloc[0]:,.2f}"
     return f"{series.mean():,.2f} ± {series.std(ddof=1):,.2f}"
 

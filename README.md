@@ -120,7 +120,28 @@ How this code covers what the group proposal asks of the Transformer (sections 2
 
 ## Results
 
-RESULTS_PLACEHOLDER
+Test period July–December 2014: 46 windows × 96 hours. Measured on an NVIDIA RTX 3050 Laptop GPU (6 GB), with mean ± standard deviation over seeds 42, 43 and 44 (`outputs/comparison.csv`).
+
+| Model | Seeds | MAE (kWh) | RMSE (kWh) | MAPE (%) | MAE vs naive (%) | Parameters | Train (s) | Inference (ms/window) | Peak GPU train (MB) | Peak RAM (MB) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Seasonal naive | - | 12,605.79 | 19,615.53 | 5.49 | - | - | - | - | - | - |
+| Transformer (load only) | 3 | 10,721.22 ± 332.45 | 16,234.10 ± 686.54 | 5.15 ± 0.14 | 14.95 ± 2.64 | 168,001.00 | 247.82 ± 62.98 | 0.27 ± 0.08 | 151.91 ± 1.15 | 1,102.36 |
+| PatchTST (load only) | 3 | 10,691.18 ± 285.75 | 16,197.34 ± 287.13 | 5.20 ± 0.26 | 15.19 ± 2.27 | 1,194,336.00 | 106.39 ± 12.90 | 0.08 ± 0.01 | 71.48 | 1,071.39 ± 28.21 |
+| Transformer + calendar features | 1 | 13,674.39 | 20,473.38 | 6.12 | -8.48 | 169,025.00 | 158.67 | 0.21 | 155.03 | 1,124.16 |
+| Seasonal naive, DST-fixed data | - | 12,554.00 | 19,517.81 | 5.45 | - | - | - | - | - | - |
+| Transformer, DST-fixed data | 1 | 10,673.29 | 16,335.86 | 5.10 | 14.98 | 168,001.00 | 219.25 | 0.24 | 153.24 | 1,103.78 |
+
+What the numbers show:
+- **The Transformer beats seasonal naive by about 15% in MAE** (10,721 vs 12,606 kWh), consistently across all three seeds. RMSE and MAPE are lower too.
+- **The first day is the most accurate.** Transformer MAE for hours 1–24 / 25–48 / 49–72 / 73–96 is 9,608 / 11,840 / 10,153 / 11,283 kWh; later days vary with the test weeks rather than growing steadily.
+- **The PatchTST variant is as accurate** (10,691 kWh; the difference is well inside one standard deviation). It trains 2.3× faster and predicts about 3× faster, because attention runs over 64 patches instead of 512 hours. But it has 7× more parameters, mostly in its flatten head.
+- **Calendar features hurt.** With them the model overfits from epoch 2 and does worse than seasonal naive. With only two years of training data, the extra inputs let it memorise rather than generalise. This is why the default input is load only.
+- **The daylight-saving fix changes little** (10,673 vs 10,721 kWh on one seed), but it is still the correct data. If the team adopts it, every model must use it.
+- Training stops early (best epoch 5–12) because the validation error stops improving. Training is cheap: about 4 minutes on the GPU.
+
+For context: the team repository's earlier Keras Transformer reported 10,199 kWh MAE on **168 → 96** windows (45 test windows, naive 12,761). That is a different setting, so it is not directly comparable.
+
+Ready for the team comparison: add the ANN, LSTM and TTM rows to `outputs/comparison.csv` with the same columns, measured on the same machine.
 
 ## References
 
