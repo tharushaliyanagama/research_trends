@@ -15,6 +15,8 @@ The code is in two halves so each of us can push our own part.
 
 Shared files: `README.md`, `requirements.txt`, `.gitignore`, `src/__init__.py`.
 
+Inside the team repository the folder `data/raw/` is not needed: the code then reads the team's `electricity_processed_data/hourly_demand.csv` automatically.
+
 Part B imports Part A (`WindowData`, `metrics`), so push Part A first, or push both in the same pull request.
 
 ## Setup

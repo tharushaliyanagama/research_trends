@@ -67,7 +67,14 @@ def fix_dst(series: pd.Series) -> tuple[pd.Series, pd.DataFrame]:
 
 def load_series(cfg: dict, root: Path) -> tuple[pd.Series, pd.DataFrame]:
     d = cfg["data"]
-    s = pd.read_csv(root / d["csv"], index_col=0, parse_dates=True)[d["column"]].astype("float64")
+    path = root / d["csv"]
+    if not path.exists():
+        # Inside the team repository: use the team's own processed data.
+        team = root.parent / "electricity_processed_data" / "hourly_demand.csv"
+        if not team.exists():
+            raise FileNotFoundError(f"Cannot find {path} or {team}")
+        path = team
+    s = pd.read_csv(path, index_col=0, parse_dates=True)[d["column"]].astype("float64")
     expected = pd.date_range(s.index[0], s.index[-1], freq="h")
     if not s.index.equals(expected) or s.isna().any():
         raise ValueError("The hourly series must be complete and regular.")

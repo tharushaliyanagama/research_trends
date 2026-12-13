@@ -1,60 +1,114 @@
-# Uploading the Transformer part to the team repository (VS Code)
+# Uploading the Transformer part to the team repository (VS Code terminal)
 
 Team repository: https://github.com/neelia26/Time-Series-Forecasting-for-electricity-demand. Its main branch is **`Historical-Comparison`** (not `main`).
 
-Our code goes into one new folder, `transformer/`, at the top of the team repository. It reads the team's own `electricity_processed_data/hourly_demand.csv`, so no data is copied.
+Only the `transformer` folder goes to the team repository. The `team_upload` folder itself stays in this personal repo:
 
-| Folder in this repo | Who uploads it | Branch name |
+| Copy this folder into the team repo | Who | Branch |
 |---|---|---|
-| `team_upload/part_A_tharusha/transformer/` | Tharusha | `transformer-data-evaluation` |
-| `team_upload/part_B_gagani/transformer/` | Gagani | `transformer-model-training` |
+| `team_upload/part_A_tharusha/transformer` | Tharusha | `transformer-data-evaluation` |
+| `team_upload/part_B_gagani/transformer` | Gagani | `transformer-model-training` |
 
-Part B uses Part A's code, so **merge Part A first**. After both are merged, `transformer/` is the complete project.
+In the team repo, the code reads `electricity_processed_data/hourly_demand.csv` automatically. Part B uses Part A's code, so **merge Part A first**.
 
-## 0 · One-time setup (each person, on their own laptop)
+Open the terminal in VS Code with `` Ctrl+` `` (PowerShell). Run the commands one at a time.
 
-1. Install **Git** (git-scm.com) and **VS Code**. In VS Code, sign in to GitHub: click the person icon at the bottom left, then *Sign in with GitHub*.
-2. Gagani: ask Tharusha to add you to this private repo (*research_trends → Settings → Collaborators → Add people*). Ask Neelia to add you to the team repo if you can't push to it.
-3. Get the upload folders: in VS Code press `Ctrl+Shift+P`, choose **Git: Clone**, paste `https://github.com/tharushaliyanagama/research_trends.git`, and pick a folder.
+## 0 · One-time setup
 
-## 1 · Clone the team repository
+**Update Git first.** Git 2.45.1 has a bug that stops the team repo from cloning ("active `post-checkout` hook found"), because the team repo uses Git LFS.
+```powershell
+git update-git-for-windows
+```
+Close and reopen VS Code, then check that the version is 2.45.2 or newer:
+```powershell
+git --version
+```
 
-1. `Ctrl+Shift+P` → **Git: Clone** → paste `https://github.com/neelia26/Time-Series-Forecasting-for-electricity-demand.git` → choose a folder → **Open**.
-2. Check the bottom-left corner of VS Code shows the branch **Historical-Comparison**. If it doesn't, click the branch name and choose `Historical-Comparison`.
-3. Get the newest version: click the **Source Control** icon (left bar), then the **…** menu → **Pull**.
+**Gagani only:** clone this personal repo to get the files (Tharusha must first add you under *Settings → Collaborators*):
+```powershell
+cd D:\
+```
+```powershell
+git clone https://github.com/tharushaliyanagama/research_trends.git
+```
+
+## 1 · Clone the team repository (both)
+
+```powershell
+cd D:\
+```
+```powershell
+git clone --branch Historical-Comparison https://github.com/neelia26/Time-Series-Forecasting-for-electricity-demand.git team-repo
+```
+```powershell
+cd D:\team-repo
+```
+Then open it in VS Code (**File → Open Folder → D:\team-repo**).
 
 ## 2 · Tharusha: Part A
 
-1. Click the branch name at the bottom left → **+ Create new branch…** → type `transformer-data-evaluation` → Enter.
-2. In File Explorer, copy the folder `research_trends\team_upload\part_A_tharusha\transformer` into the team repo folder (next to `electricity_processed_data`).
-3. In VS Code, open **Source Control** (`Ctrl+Shift+G`). The new files appear under *Changes*. Click **+** next to *Changes* to stage all of them.
-4. Type the message `Transformer part A: data pipeline and evaluation` and click **Commit**.
-5. Click **Publish Branch**. This pushes the branch to GitHub.
-6. On GitHub, a yellow bar offers **Compare & pull request**. Set *base* to `Historical-Comparison`, then click **Create pull request**. Merge it, or ask the group to review it first.
+```powershell
+git checkout -b transformer-data-evaluation
+```
+```powershell
+Copy-Item "D:\Research Trends\transformer-forecasting\team_upload\part_A_tharusha\transformer" . -Recurse
+```
+```powershell
+git add transformer
+```
+```powershell
+git commit -m "Transformer part A: data pipeline and evaluation"
+```
+```powershell
+git push -u origin transformer-data-evaluation
+```
+Then open the link that `git push` prints (or go to the repo on GitHub → **Compare & pull request**). Set *base* to `Historical-Comparison` and click **Create pull request** → **Merge pull request**.
 
 ## 3 · Gagani: Part B (after Part A is merged)
 
-1. Switch to `Historical-Comparison` (bottom-left branch name) and **Pull**, so Part A is included.
-2. Branch name → **+ Create new branch…** → `transformer-model-training`.
-3. Copy the *contents* of `research_trends\team_upload\part_B_gagani\transformer\` into the team repo's existing `transformer` folder. Choose to merge the folders; no files are replaced.
-4. **Source Control** → **+** to stage all → message `Transformer part B: model, training and results` → **Commit** → **Publish Branch**.
-5. On GitHub → **Compare & pull request** → base `Historical-Comparison` → **Create pull request** → merge.
+```powershell
+git checkout Historical-Comparison
+```
+```powershell
+git pull
+```
+```powershell
+git checkout -b transformer-model-training
+```
+```powershell
+Copy-Item "D:\research_trends\team_upload\part_B_gagani\transformer\*" "transformer\" -Recurse -Force
+```
+(Change `D:\research_trends` if you cloned the personal repo somewhere else.)
+```powershell
+git add transformer
+```
+```powershell
+git commit -m "Transformer part B: model, training and results"
+```
+```powershell
+git push -u origin transformer-model-training
+```
+Then on GitHub: **Compare & pull request** → base `Historical-Comparison` → **Create** → **Merge**.
 
 ## 4 · Check it works (anyone, after both merges)
 
-Open a terminal in VS Code (`` Ctrl+` ``):
+```powershell
+git checkout Historical-Comparison
+```
+```powershell
+git pull
+```
 ```powershell
 cd transformer; python -m pip install -r requirements.txt
 ```
 ```powershell
 python scripts/prepare_data.py --team-data ../electricity_processed_data
 ```
-```powershell
-python scripts/run_experiment.py --model transformer
-```
+It should print 16,937 / 45 / 46 windows and `windows match=True` for all three splits.
 
-## Tips
+## If something goes wrong
 
-- If **Publish Branch** asks to sign in, accept the GitHub sign-in in the browser.
-- If GitHub says the branch is "behind", click **Update branch** on the pull request page.
+- `git push` is refused with "permission denied" or a 403 error: ask Neelia to add you as a collaborator on the team repo.
+- `git commit` says "Please tell me who you are": run `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
+- "Updates were rejected": run `git pull`, then `git push` again.
 - Never commit to `Historical-Comparison` directly: always use your own branch and a pull request.

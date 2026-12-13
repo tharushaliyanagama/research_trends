@@ -13,7 +13,9 @@ The code is in two halves so each of us can push our own part.
 | **A · Data and evaluation** | Tharusha | `src/data.py`, `src/evaluate.py`, `scripts/prepare_data.py`, `scripts/compare.py`, `configs/` | Daylight-saving fix, calendar features, 512 → 96 windows, train-only scaling, seasonal-naive baseline, metrics in kWh, cost measurement, plots |
 | **B · Model and training** | Gagani | `src/models/transformer.py`, `src/models/patchtst.py`, `src/models/__init__.py`, `src/train.py`, `scripts/run_experiment.py`, `scripts/sanity_check.py`, `scripts/tune.py` | Encoder–decoder Transformer, PatchTST variant, training loop with early stopping, multi-seed experiments, tuning grid |
 
-Shared files: `README.md`, `requirements.txt`, `.gitignore`, `src/__init__.py`. In the team repository this folder reads `../electricity_processed_data/hourly_demand.csv` (the team's data, unchanged).
+Shared files: `README.md`, `requirements.txt`, `.gitignore`, `src/__init__.py`.
+
+Inside the team repository the folder `data/raw/` is not needed: the code then reads the team's `electricity_processed_data/hourly_demand.csv` automatically.
 
 Part B imports Part A (`WindowData`, `metrics`), so push Part A first, or push both in the same pull request.
 
