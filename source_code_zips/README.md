@@ -1,10 +1,13 @@
-# Source code zips
+# Source code zip
 
-| Zip | What is inside | Result |
-|---|---|---|
-| `LSTNet_2018_original_source_code.zip` | Authors' LSTNet code (github.com/laiguokun/LSTNet) with the Python 3 / PyTorch 2 patch applied, their `electricity.txt` (321 clients, gzipped), `ele.sh`, our re-run logs and results | RSE 0.1022 +/- 0.0024 vs paper 0.1007 |
-| `Transformer_2022_KIT_original_source_code.zip` | KIT authors' Transformer code with the pandas-2 patch applied, their notebooks, OPSD TransnetBW load (the 2 columns the code reads, values unchanged), our re-run logs and results | MAPE 3.06% +/- 0.02 vs paper 3.05-3.20% |
-| `shared_protocol_512to96_source_code.zip` | Our project on the team dataset (UCI `hourly_demand.csv`, 512 h -> 96 h): LSTNet, Transformer and PatchTST code, configs, data, trained models (`model.pt`), predictions, report figures, the early preprocessing notebook | see README inside |
+`Source_codes_of_Tharusha_and_Gagani.zip` (1.4 MB) - source code only; no trained models, predictions,
+figures, logs or datasets, except the team's processed `hourly_demand.csv` (0.8 MB) so the shared
+project runs straight from the zip.
 
-Each original-code zip has a `HOW_TO_RUN.txt`. Unpacked copies of the replication results are in
-`../lstnet_original_replication/` and `../kit_opsd_replication/`.
+| Folder in the zip | What it is |
+|---|---|
+| `LSTNet_2018_original/` | Authors' LSTNet code (github.com/laiguokun/LSTNet), compatibility patch applied, run scripts, HOW_TO_RUN.txt |
+| `Transformer_2022_KIT_original/` | KIT authors' Transformer code and notebooks, compatibility patch applied, run scripts, HOW_TO_RUN.txt |
+| `shared_protocol_512to96/` | Our code for the team comparison (512 h -> 96 h): LSTNet, Transformer, PatchTST, configs, scripts, `hourly_demand.csv`, preprocessing notebook |
+
+Results, logs and figures are in `../kit_opsd_replication/`, `../lstnet_original_replication/` and `../outputs/`.
