@@ -1,0 +1,124 @@
+tensor(16619.3613)
+* number of parameters: 325871
+begin training
+| end of epoch   1 | time:  5.00s | train_loss 1073.7277 | valid rse 0.1329 | valid rae 0.1047 | valid corr  0.6880
+| end of epoch   2 | time:  4.38s | train_loss 422.5113 | valid rse 0.1139 | valid rae 0.0854 | valid corr  0.8122
+| end of epoch   3 | time:  4.59s | train_loss 309.7341 | valid rse 0.0866 | valid rae 0.0663 | valid corr  0.8380
+| end of epoch   4 | time:  4.50s | train_loss 262.3480 | valid rse 0.0902 | valid rae 0.0633 | valid corr  0.8540
+| end of epoch   5 | time:  4.61s | train_loss 239.7492 | valid rse 0.0765 | valid rae 0.0569 | valid corr  0.8616
+test rse 0.1219 | test rae 0.0693 | test corr 0.8713
+| end of epoch   6 | time:  4.53s | train_loss 225.0174 | valid rse 0.0839 | valid rae 0.0579 | valid corr  0.8693
+| end of epoch   7 | time:  4.28s | train_loss 215.8171 | valid rse 0.0754 | valid rae 0.0544 | valid corr  0.8750
+| end of epoch   8 | time:  4.59s | train_loss 209.2780 | valid rse 0.0709 | valid rae 0.0536 | valid corr  0.8731
+| end of epoch   9 | time:  4.71s | train_loss 204.1962 | valid rse 0.0689 | valid rae 0.0506 | valid corr  0.8826
+| end of epoch  10 | time:  4.22s | train_loss 199.1581 | valid rse 0.0727 | valid rae 0.0513 | valid corr  0.8884
+test rse 0.1051 | test rae 0.0609 | test corr 0.8961
+| end of epoch  11 | time:  4.56s | train_loss 196.7362 | valid rse 0.0702 | valid rae 0.0505 | valid corr  0.8768
+| end of epoch  12 | time:  4.38s | train_loss 196.9995 | valid rse 0.0688 | valid rae 0.0489 | valid corr  0.8876
+| end of epoch  13 | time:  4.55s | train_loss 191.4002 | valid rse 0.0703 | valid rae 0.0498 | valid corr  0.8871
+| end of epoch  14 | time:  4.61s | train_loss 189.1509 | valid rse 0.0662 | valid rae 0.0472 | valid corr  0.8913
+| end of epoch  15 | time:  4.47s | train_loss 189.4230 | valid rse 0.0676 | valid rae 0.0470 | valid corr  0.8919
+test rse 0.1027 | test rae 0.0584 | test corr 0.8961
+| end of epoch  16 | time:  4.60s | train_loss 192.8842 | valid rse 0.0659 | valid rae 0.0475 | valid corr  0.8880
+| end of epoch  17 | time:  4.57s | train_loss 188.4716 | valid rse 0.0663 | valid rae 0.0477 | valid corr  0.8827
+| end of epoch  18 | time:  4.30s | train_loss 186.5095 | valid rse 0.0669 | valid rae 0.0464 | valid corr  0.8931
+| end of epoch  19 | time:  4.62s | train_loss 186.0677 | valid rse 0.0660 | valid rae 0.0461 | valid corr  0.8917
+| end of epoch  20 | time:  4.56s | train_loss 183.7063 | valid rse 0.0655 | valid rae 0.0462 | valid corr  0.8922
+test rse 0.1038 | test rae 0.0569 | test corr 0.8986
+| end of epoch  21 | time:  4.57s | train_loss 183.0074 | valid rse 0.0646 | valid rae 0.0452 | valid corr  0.8938
+| end of epoch  22 | time:  4.60s | train_loss 183.3673 | valid rse 0.0678 | valid rae 0.0486 | valid corr  0.8771
+| end of epoch  23 | time:  4.44s | train_loss 182.3705 | valid rse 0.0648 | valid rae 0.0458 | valid corr  0.8905
+| end of epoch  24 | time:  4.56s | train_loss 180.8753 | valid rse 0.0657 | valid rae 0.0452 | valid corr  0.8915
+| end of epoch  25 | time:  4.64s | train_loss 181.2416 | valid rse 0.0655 | valid rae 0.0453 | valid corr  0.8912
+test rse 0.1027 | test rae 0.0565 | test corr 0.8952
+| end of epoch  26 | time:  4.39s | train_loss 180.0654 | valid rse 0.0651 | valid rae 0.0450 | valid corr  0.8928
+| end of epoch  27 | time:  4.60s | train_loss 181.5564 | valid rse 0.0662 | valid rae 0.0456 | valid corr  0.8937
+| end of epoch  28 | time:  4.72s | train_loss 179.5810 | valid rse 0.0661 | valid rae 0.0464 | valid corr  0.8929
+| end of epoch  29 | time:  4.98s | train_loss 180.9554 | valid rse 0.0652 | valid rae 0.0452 | valid corr  0.8918
+| end of epoch  30 | time:  5.26s | train_loss 180.2875 | valid rse 0.0661 | valid rae 0.0465 | valid corr  0.8834
+test rse 0.1060 | test rae 0.0581 | test corr 0.8883
+| end of epoch  31 | time:  5.19s | train_loss 180.3265 | valid rse 0.0649 | valid rae 0.0453 | valid corr  0.8943
+| end of epoch  32 | time:  5.43s | train_loss 180.0653 | valid rse 0.0651 | valid rae 0.0446 | valid corr  0.8945
+| end of epoch  33 | time:  5.43s | train_loss 179.0250 | valid rse 0.0652 | valid rae 0.0446 | valid corr  0.8943
+| end of epoch  34 | time:  5.34s | train_loss 178.5729 | valid rse 0.0654 | valid rae 0.0449 | valid corr  0.8952
+| end of epoch  35 | time:  5.21s | train_loss 178.2890 | valid rse 0.0649 | valid rae 0.0446 | valid corr  0.8947
+test rse 0.1007 | test rae 0.0557 | test corr 0.9005
+| end of epoch  36 | time:  5.19s | train_loss 178.6744 | valid rse 0.0651 | valid rae 0.0457 | valid corr  0.8928
+| end of epoch  37 | time:  5.28s | train_loss 177.8727 | valid rse 0.0653 | valid rae 0.0445 | valid corr  0.8952
+| end of epoch  38 | time:  5.37s | train_loss 177.8059 | valid rse 0.0652 | valid rae 0.0445 | valid corr  0.8963
+| end of epoch  39 | time:  5.26s | train_loss 177.9106 | valid rse 0.0649 | valid rae 0.0444 | valid corr  0.8943
+| end of epoch  40 | time:  5.25s | train_loss 179.4293 | valid rse 0.0646 | valid rae 0.0443 | valid corr  0.8960
+test rse 0.1005 | test rae 0.0549 | test corr 0.9024
+| end of epoch  41 | time:  5.10s | train_loss 177.8427 | valid rse 0.0651 | valid rae 0.0444 | valid corr  0.8954
+| end of epoch  42 | time:  5.14s | train_loss 177.6836 | valid rse 0.0654 | valid rae 0.0459 | valid corr  0.8920
+| end of epoch  43 | time:  5.23s | train_loss 179.0310 | valid rse 0.0646 | valid rae 0.0444 | valid corr  0.8958
+| end of epoch  44 | time:  5.25s | train_loss 177.5428 | valid rse 0.0658 | valid rae 0.0454 | valid corr  0.8952
+| end of epoch  45 | time:  5.32s | train_loss 176.7999 | valid rse 0.0652 | valid rae 0.0456 | valid corr  0.8937
+test rse 0.1029 | test rae 0.0578 | test corr 0.8946
+| end of epoch  46 | time:  5.34s | train_loss 176.6369 | valid rse 0.0649 | valid rae 0.0448 | valid corr  0.8967
+| end of epoch  47 | time:  5.25s | train_loss 177.4431 | valid rse 0.0649 | valid rae 0.0453 | valid corr  0.8950
+| end of epoch  48 | time:  5.25s | train_loss 177.2843 | valid rse 0.0662 | valid rae 0.0455 | valid corr  0.8955
+| end of epoch  49 | time:  5.26s | train_loss 177.5022 | valid rse 0.0652 | valid rae 0.0445 | valid corr  0.8957
+| end of epoch  50 | time:  5.22s | train_loss 175.7528 | valid rse 0.0651 | valid rae 0.0445 | valid corr  0.8952
+test rse 0.1009 | test rae 0.0559 | test corr 0.8987
+| end of epoch  51 | time:  5.40s | train_loss 176.5344 | valid rse 0.0662 | valid rae 0.0448 | valid corr  0.8952
+| end of epoch  52 | time:  5.24s | train_loss 177.6625 | valid rse 0.0673 | valid rae 0.0465 | valid corr  0.8958
+| end of epoch  53 | time:  5.16s | train_loss 178.2145 | valid rse 0.0665 | valid rae 0.0451 | valid corr  0.8966
+| end of epoch  54 | time:  5.37s | train_loss 176.0523 | valid rse 0.0657 | valid rae 0.0457 | valid corr  0.8908
+| end of epoch  55 | time:  5.37s | train_loss 176.5783 | valid rse 0.0651 | valid rae 0.0444 | valid corr  0.8960
+test rse 0.1028 | test rae 0.0567 | test corr 0.8977
+| end of epoch  56 | time:  5.39s | train_loss 175.4735 | valid rse 0.0646 | valid rae 0.0443 | valid corr  0.8950
+| end of epoch  57 | time:  5.44s | train_loss 174.8139 | valid rse 0.0656 | valid rae 0.0462 | valid corr  0.8924
+| end of epoch  58 | time:  5.21s | train_loss 176.7720 | valid rse 0.0665 | valid rae 0.0447 | valid corr  0.8975
+| end of epoch  59 | time:  5.37s | train_loss 174.8415 | valid rse 0.0647 | valid rae 0.0440 | valid corr  0.8956
+| end of epoch  60 | time:  5.19s | train_loss 175.3653 | valid rse 0.0650 | valid rae 0.0442 | valid corr  0.8980
+test rse 0.1037 | test rae 0.0552 | test corr 0.9046
+| end of epoch  61 | time:  5.35s | train_loss 175.1158 | valid rse 0.0645 | valid rae 0.0442 | valid corr  0.8955
+| end of epoch  62 | time:  5.23s | train_loss 175.1159 | valid rse 0.0648 | valid rae 0.0442 | valid corr  0.8971
+| end of epoch  63 | time:  5.30s | train_loss 174.5079 | valid rse 0.0652 | valid rae 0.0449 | valid corr  0.8977
+| end of epoch  64 | time:  5.34s | train_loss 177.0983 | valid rse 0.0654 | valid rae 0.0453 | valid corr  0.8971
+| end of epoch  65 | time:  5.37s | train_loss 174.0855 | valid rse 0.0650 | valid rae 0.0446 | valid corr  0.8979
+test rse 0.1028 | test rae 0.0559 | test corr 0.9002
+| end of epoch  66 | time:  5.31s | train_loss 176.8425 | valid rse 0.0645 | valid rae 0.0439 | valid corr  0.8989
+| end of epoch  67 | time:  5.15s | train_loss 173.5953 | valid rse 0.0645 | valid rae 0.0437 | valid corr  0.8984
+| end of epoch  68 | time:  5.36s | train_loss 174.3187 | valid rse 0.0649 | valid rae 0.0453 | valid corr  0.8973
+| end of epoch  69 | time:  5.32s | train_loss 173.5750 | valid rse 0.0647 | valid rae 0.0443 | valid corr  0.8979
+| end of epoch  70 | time:  5.16s | train_loss 173.7552 | valid rse 0.0657 | valid rae 0.0443 | valid corr  0.8983
+test rse 0.1009 | test rae 0.0553 | test corr 0.9009
+| end of epoch  71 | time:  5.18s | train_loss 174.6346 | valid rse 0.0657 | valid rae 0.0460 | valid corr  0.8957
+| end of epoch  72 | time:  5.17s | train_loss 174.1005 | valid rse 0.0651 | valid rae 0.0444 | valid corr  0.8983
+| end of epoch  73 | time:  5.30s | train_loss 173.2695 | valid rse 0.0652 | valid rae 0.0442 | valid corr  0.8981
+| end of epoch  74 | time:  5.31s | train_loss 173.1106 | valid rse 0.0653 | valid rae 0.0451 | valid corr  0.8991
+| end of epoch  75 | time:  5.16s | train_loss 176.2942 | valid rse 0.0648 | valid rae 0.0438 | valid corr  0.8986
+test rse 0.1034 | test rae 0.0550 | test corr 0.9022
+| end of epoch  76 | time:  5.30s | train_loss 173.3220 | valid rse 0.0649 | valid rae 0.0440 | valid corr  0.8994
+| end of epoch  77 | time:  5.24s | train_loss 174.4079 | valid rse 0.0657 | valid rae 0.0439 | valid corr  0.8990
+| end of epoch  78 | time:  5.18s | train_loss 174.0967 | valid rse 0.0651 | valid rae 0.0447 | valid corr  0.8985
+| end of epoch  79 | time:  5.27s | train_loss 174.6690 | valid rse 0.0652 | valid rae 0.0438 | valid corr  0.8993
+| end of epoch  80 | time:  5.24s | train_loss 174.2918 | valid rse 0.0649 | valid rae 0.0438 | valid corr  0.9005
+test rse 0.1002 | test rae 0.0545 | test corr 0.9050
+| end of epoch  81 | time:  5.26s | train_loss 172.3624 | valid rse 0.0644 | valid rae 0.0440 | valid corr  0.9016
+| end of epoch  82 | time:  5.29s | train_loss 173.2772 | valid rse 0.0652 | valid rae 0.0440 | valid corr  0.8999
+| end of epoch  83 | time:  5.40s | train_loss 173.3268 | valid rse 0.0648 | valid rae 0.0440 | valid corr  0.9005
+| end of epoch  84 | time:  5.26s | train_loss 173.3666 | valid rse 0.0643 | valid rae 0.0435 | valid corr  0.9010
+| end of epoch  85 | time:  5.20s | train_loss 171.4719 | valid rse 0.0658 | valid rae 0.0443 | valid corr  0.8990
+test rse 0.1014 | test rae 0.0559 | test corr 0.8997
+| end of epoch  86 | time:  5.30s | train_loss 173.6360 | valid rse 0.0644 | valid rae 0.0436 | valid corr  0.9021
+| end of epoch  87 | time:  5.26s | train_loss 172.4095 | valid rse 0.0662 | valid rae 0.0442 | valid corr  0.8996
+| end of epoch  88 | time:  5.28s | train_loss 173.8060 | valid rse 0.0647 | valid rae 0.0434 | valid corr  0.9020
+| end of epoch  89 | time:  5.08s | train_loss 172.4574 | valid rse 0.0649 | valid rae 0.0439 | valid corr  0.9004
+| end of epoch  90 | time:  5.31s | train_loss 173.8436 | valid rse 0.0646 | valid rae 0.0436 | valid corr  0.9015
+test rse 0.1031 | test rae 0.0553 | test corr 0.9037
+| end of epoch  91 | time:  5.24s | train_loss 170.9391 | valid rse 0.0647 | valid rae 0.0436 | valid corr  0.8993
+| end of epoch  92 | time:  5.31s | train_loss 171.2990 | valid rse 0.0657 | valid rae 0.0445 | valid corr  0.9024
+| end of epoch  93 | time:  5.47s | train_loss 173.0673 | valid rse 0.0669 | valid rae 0.0466 | valid corr  0.8825
+| end of epoch  94 | time:  5.02s | train_loss 172.9189 | valid rse 0.0647 | valid rae 0.0438 | valid corr  0.9019
+| end of epoch  95 | time:  5.32s | train_loss 172.0944 | valid rse 0.0663 | valid rae 0.0452 | valid corr  0.9007
+test rse 0.1009 | test rae 0.0554 | test corr 0.9019
+| end of epoch  96 | time:  5.18s | train_loss 170.6519 | valid rse 0.0647 | valid rae 0.0438 | valid corr  0.9020
+| end of epoch  97 | time:  5.31s | train_loss 169.9738 | valid rse 0.0654 | valid rae 0.0447 | valid corr  0.9027
+| end of epoch  98 | time:  5.33s | train_loss 171.4201 | valid rse 0.0644 | valid rae 0.0433 | valid corr  0.9026
+| end of epoch  99 | time:  5.24s | train_loss 171.1879 | valid rse 0.0664 | valid rae 0.0449 | valid corr  0.9015
+| end of epoch 100 | time:  5.36s | train_loss 174.2251 | valid rse 0.0653 | valid rae 0.0444 | valid corr  0.9022
+test rse 0.1005 | test rae 0.0546 | test corr 0.9067
+test rse 0.1039 | test rae 0.0559 | test corr 0.9006
