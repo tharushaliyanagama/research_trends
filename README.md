@@ -18,7 +18,7 @@ LSTNet (2017 baseline for the model timeline) is split the same way:
 | Part | Owner | Files | What it does |
 |---|---|---|---|
 | **LSTNet · Model and training** | Tharusha | `src/models/lstnet.py`, the `lstnet` section of `configs/*.json`, `--model lstnet` in `src/models/__init__.py`, `scripts/run_experiment.py`, `scripts/sanity_check.py`, `scripts/tune.py` | CNN + GRU + skip-GRU + autoregressive highway (Lai et al., 2018), 96-hour output, same training loop and windows |
-| **LSTNet · Evaluation and results** | Gagani | `scripts/compare.py` (LSTNet row), `outputs/lstnet/`, `outputs/log_lstnet.txt`, `outputs/comparison.csv`, LSTNet results in this README | Test metrics over 3 seeds, cost, forecast plots, comparison with the Transformer and PatchTST |
+| **LSTNet · Evaluation and results** | Gagani | `scripts/report_figures.py`, `outputs/report/`, `scripts/compare.py` (LSTNet row), `outputs/lstnet/`, `outputs/log_lstnet.txt`, `outputs/comparison.csv`, LSTNet results in this README | Test metrics over 3 seeds, cost, forecast plots, comparison with the Transformer and PatchTST |
 
 Shared files: `README.md`, `requirements.txt`, `.gitignore`, `src/__init__.py`.
 
@@ -60,6 +60,11 @@ This runs the optional PatchTST-style variant, written to `outputs/patchtst/`.
 python scripts/run_experiment.py --model lstnet
 ```
 This runs LSTNet (2017, CNN + GRU), the earlier deep-learning model in the timeline, written to `outputs/lstnet/`.
+
+```powershell
+python scripts/report_figures.py
+```
+This makes the report figures and an extended metrics table from the saved predictions (no retraining), written to `outputs/report/`: accuracy bars, error by horizon, forecast examples, error spread across test windows, error by hour of day, forecast-vs-actual scatter, learning curves, accuracy against cost, a weekday × hour error heatmap, and for each model a typical forecast and its MAE per test window against seasonal naive. `metrics_extended.csv` adds sMAPE, bias, R², RSE and CORR (the LSTNet paper's measures) and MASE.
 
 ```powershell
 python scripts/run_experiment.py --model transformer --config configs/ablation_calendar.json --out outputs/ablation_calendar

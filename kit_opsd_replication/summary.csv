@@ -1,0 +1,5 @@
+,MAPE_pct,MAPE_pct,MAPE_pct,MASE,MASE,MASE,MAE_MW,MAE_MW,MAE_MW,RMSE_MW,RMSE_MW,RMSE_MW
+,mean,std,count,mean,std,count,mean,std,count,mean,std,count
+input_hours,,,,,,,,,,,,
+168,3.063,0.023,3,0.482,0.004,3,206.7,1.493,3,265.9,2.117,3
+512,3.131,,1,0.481,,1,209.2,,1,270.8,,1

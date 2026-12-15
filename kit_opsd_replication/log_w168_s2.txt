@@ -1,0 +1,101 @@
+Used device:  cuda
+Epoch:  0
+Average training loss:  0.16541391197789052
+Average validation loss:  0.13018818997911044
+Epoch:  1
+Average training loss:  0.0961273842998683
+Average validation loss:  0.12731107926570384
+Epoch:  2
+Average training loss:  0.07881457886462721
+Average validation loss:  0.12111187111446284
+Epoch:  3
+Average training loss:  0.07653673106820527
+Average validation loss:  0.12031521127188116
+Epoch:  4
+Average training loss:  0.07407048667195686
+Average validation loss:  0.11962792449595785
+Epoch:  5
+Average training loss:  0.07370149565523841
+Average validation loss:  0.1195684325482164
+Epoch:  6
+Average training loss:  0.07337201085184479
+Average validation loss:  0.11984848161052941
+Epoch:  7
+Average training loss:  0.07336722999847829
+Average validation loss:  0.12065478352675761
+Epoch:  8
+Average training loss:  0.07334610177398754
+Average validation loss:  0.12009223430116374
+Epoch:  9
+Average training loss:  0.0732987735736634
+Average validation loss:  0.11999841401339474
+Epoch:  10
+Average training loss:  0.0732887872204936
+Average validation loss:  0.1200099743454528
+Early stopping has happened at epoch 11
+Model type: TimeSeriesTransformer
+Model architecture: TimeSeriesTransformer(
+  (transformer): Transformer(
+    (encoder): TransformerEncoder(
+      (layers): ModuleList(
+        (0-2): 3 x TransformerEncoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=160, out_features=160, bias=True)
+          )
+          (linear1): Linear(in_features=160, out_features=160, bias=True)
+          (dropout): Dropout(p=0.01, inplace=False)
+          (linear2): Linear(in_features=160, out_features=160, bias=True)
+          (norm1): LayerNorm((160,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((160,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.01, inplace=False)
+          (dropout2): Dropout(p=0.01, inplace=False)
+        )
+      )
+      (norm): LayerNorm((160,), eps=1e-05, elementwise_affine=True)
+    )
+    (decoder): TransformerDecoder(
+      (layers): ModuleList(
+        (0-2): 3 x TransformerDecoderLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=160, out_features=160, bias=True)
+          )
+          (multihead_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=160, out_features=160, bias=True)
+          )
+          (linear1): Linear(in_features=160, out_features=160, bias=True)
+          (dropout): Dropout(p=0.01, inplace=False)
+          (linear2): Linear(in_features=160, out_features=160, bias=True)
+          (norm1): LayerNorm((160,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((160,), eps=1e-05, elementwise_affine=True)
+          (norm3): LayerNorm((160,), eps=1e-05, elementwise_affine=True)
+          (dropout1): Dropout(p=0.01, inplace=False)
+          (dropout2): Dropout(p=0.01, inplace=False)
+          (dropout3): Dropout(p=0.01, inplace=False)
+        )
+      )
+      (norm): LayerNorm((160,), eps=1e-05, elementwise_affine=True)
+    )
+  )
+  (projection): Linear(in_features=160, out_features=1, bias=True)
+  (encoder_embedding): TotalEmbedding(
+    (value_embedding): ValueEmbedding(
+      (linear): Linear(in_features=10, out_features=160, bias=True)
+    )
+    (positional_encoding): PositionalEncoding()
+    (linear_embedding_weight): Linear(in_features=2, out_features=1, bias=False)
+    (dropout): Dropout(p=0.01, inplace=False)
+  )
+  (decoder_embedding): TotalEmbedding(
+    (value_embedding): ValueEmbedding(
+      (linear): Linear(in_features=10, out_features=160, bias=True)
+    )
+    (positional_encoding): PositionalEncoding()
+    (linear_embedding_weight): Linear(in_features=2, out_features=1, bias=False)
+    (dropout): Dropout(p=0.01, inplace=False)
+  )
+  (relu): ReLU()
+)
+Training configuration: Namespace(model='TimeSeriesTransformer', model_name=None, forecasting_horizon=96, predict_single_value=False, time_series_window=168, one_hot_time_variables=False, include_time_context=True, learning_rate=0.0005, batch_size=32, max_epochs=200, use_early_stopping=True, early_stopping_patience=5, learning_rate_scheduler_step=2, learning_rate_scheduler_gamma=0.1, nn_layers=2, nn_units=2048, transformer_d_model=160, transformer_input_features_count=10, transformer_num_encoder_layers=3, transformer_num_decoder_layers=3, transformer_dim_feedforward=160, transformer_dropout=0.01, transformer_attention_heads=8, transformer_labels_count=48, transformer_use_teacher_forcing=False, transformer_use_auto_regression=False, conv_transformer_kernel_size=3, seed=2)
+Training report: {'lossCriterion': 'MAE', 'optimizer': 'AdamW', 'epochs': [{'epochNumber': 0, 'trainingLoss': 0.16541391197789052, 'validationLoss': 0.13018818997911044}, {'epochNumber': 1, 'trainingLoss': 0.0961273842998683, 'validationLoss': 0.12731107926570384}, {'epochNumber': 2, 'trainingLoss': 0.07881457886462721, 'validationLoss': 0.12111187111446284}, {'epochNumber': 3, 'trainingLoss': 0.07653673106820527, 'validationLoss': 0.12031521127188116}, {'epochNumber': 4, 'trainingLoss': 0.07407048667195686, 'validationLoss': 0.11962792449595785}, {'epochNumber': 5, 'trainingLoss': 0.07370149565523841, 'validationLoss': 0.1195684325482164}, {'epochNumber': 6, 'trainingLoss': 0.07337201085184479, 'validationLoss': 0.11984848161052941}, {'epochNumber': 7, 'trainingLoss': 0.07336722999847829, 'validationLoss': 0.12065478352675761}, {'epochNumber': 8, 'trainingLoss': 0.07334610177398754, 'validationLoss': 0.12009223430116374}, {'epochNumber': 9, 'trainingLoss': 0.0732987735736634, 'validationLoss': 0.11999841401339474}, {'epochNumber': 10, 'trainingLoss': 0.0732887872204936, 'validationLoss': 0.1200099743454528}]}
+Evaluation: {'total_mape_loss': 0.03086213581264019, 'total_mase_loss': 0.48580095171928406, 'mape_losses_by_prediction_variable': {'0': 0.02110988460481167, '1': 0.021838951855897903, '2': 0.022545013576745987, '3': 0.02284112013876438, '4': 0.02315833978354931, '5': 0.02354724146425724, '6': 0.023922041058540344, '7': 0.024227768182754517, '8': 0.024601617828011513, '9': 0.024926794692873955, '10': 0.02511019818484783, '11': 0.02517887018620968, '12': 0.025158394128084183, '13': 0.025316648185253143, '14': 0.025599755346775055, '15': 0.025852704420685768, '16': 0.025883151218295097, '17': 0.025908485054969788, '18': 0.026047833263874054, '19': 0.026170600205659866, '20': 0.02629907615482807, '21': 0.026507483795285225, '22': 0.026814596727490425, '23': 0.027171216905117035, '24': 0.02758141979575157, '25': 0.028043290600180626, '26': 0.02856251783668995, '27': 0.02885986492037773, '28': 0.028984496369957924, '29': 0.029154643416404724, '30': 0.029320772737264633, '31': 0.029414916411042213, '32': 0.029680607840418816, '33': 0.02997647225856781, '34': 0.03007092885673046, '35': 0.03004682995378971, '36': 0.02998725138604641, '37': 0.030147332698106766, '38': 0.030442677438259125, '39': 0.03063272312283516, '40': 0.03060070425271988, '41': 0.030432842671871185, '42': 0.03031153790652752, '43': 0.030260305851697922, '44': 0.030414078384637833, '45': 0.030792882665991783, '46': 0.03119691088795662, '47': 0.031422704458236694, '48': 0.03159841150045395, '49': 0.031788695603609085, '50': 0.03206873685121536, '51': 0.03240133449435234, '52': 0.03255048766732216, '53': 0.03256062790751457, '54': 0.032616131007671356, '55': 0.03280964493751526, '56': 0.033045608550310135, '57': 0.03316713497042656, '58': 0.033138807862997055, '59': 0.03315596655011177, '60': 0.03322329372167587, '61': 0.033385779708623886, '62': 0.03354279324412346, '63': 0.03356039151549339, '64': 0.03352475166320801, '65': 0.033607736229896545, '66': 0.033831238746643066, '67': 0.0340072438120842, '68': 0.03403416648507118, '69': 0.03416210785508156, '70': 0.03442372381687164, '71': 0.03469730168581009, '72': 0.03486718237400055, '73': 0.03494657948613167, '74': 0.03489704430103302, '75': 0.034865062683820724, '76': 0.035040225833654404, '77': 0.03524463623762131, '78': 0.03536657616496086, '79': 0.035452067852020264, '80': 0.03553371503949165, '81': 0.035612691193819046, '82': 0.03571448475122452, '83': 0.03572068735957146, '84': 0.035779669880867004, '85': 0.03589952364563942, '86': 0.03582289442420006, '87': 0.035697612911462784, '88': 0.03565867990255356, '89': 0.03576575219631195, '90': 0.03584006801247597, '91': 0.03580259904265404, '92': 0.03573582321405411, '93': 0.03565257787704468, '94': 0.03589528053998947, '95': 0.03697534278035164}, 'mase_losses_by_prediction_variable': {'0': 0.32637444138526917, '1': 0.3458193242549896, '2': 0.35828450322151184, '3': 0.36244890093803406, '4': 0.3671451210975647, '5': 0.37374192476272583, '6': 0.3805035948753357, '7': 0.3858216404914856, '8': 0.39141690731048584, '9': 0.3959316611289978, '10': 0.3978169560432434, '11': 0.3984302282333374, '12': 0.3983049690723419, '13': 0.401022344827652, '14': 0.4057355523109436, '15': 0.4096316695213318, '16': 0.40992096066474915, '17': 0.4104684293270111, '18': 0.41302719712257385, '19': 0.4146655797958374, '20': 0.41640907526016235, '21': 0.41957199573516846, '22': 0.4244910776615143, '23': 0.43035995960235596, '24': 0.4369856119155884, '25': 0.444286048412323, '26': 0.45252710580825806, '27': 0.4568854570388794, '28': 0.45796430110931396, '29': 0.45995792746543884, '30': 0.4628833830356598, '31': 0.46506184339523315, '32': 0.46971988677978516, '33': 0.4740983247756958, '34': 0.4750494956970215, '35': 0.4743932783603668, '36': 0.4734377861022949, '37': 0.4760190546512604, '38': 0.48067381978034973, '39': 0.4835849702358246, '40': 0.4830651879310608, '41': 0.48058444261550903, '42': 0.4784172773361206, '43': 0.4768870770931244, '44': 0.4785972237586975, '45': 0.48450690507888794, '46': 0.49115222692489624, '47': 0.4947681427001953, '48': 0.4973903000354767, '49': 0.50056391954422, '50': 0.5047841668128967, '51': 0.5097628831863403, '52': 0.5122038722038269, '53': 0.5122382044792175, '54': 0.5127120018005371, '55': 0.5160742402076721, '56': 0.5203937888145447, '57': 0.5225508809089661, '58': 0.5217494368553162, '59': 0.5211754441261292, '60': 0.521397590637207, '61': 0.5236105918884277, '62': 0.5262308120727539, '63': 0.5262275338172913, '64': 0.5252645611763, '65': 0.5261963605880737, '66': 0.5298452973365784, '67': 0.5332703590393066, '68': 0.5339404940605164, '69': 0.5359314680099487, '70': 0.5405628085136414, '71': 0.5447016954421997, '72': 0.5467999577522278, '73': 0.5479008555412292, '74': 0.5472636818885803, '75': 0.5467640161514282, '76': 0.5494791269302368, '77': 0.5527535080909729, '78': 0.5539858341217041, '79': 0.5544864535331726, '80': 0.5557112097740173, '81': 0.5573827624320984, '82': 0.5586722493171692, '83': 0.5583862066268921, '84': 0.5591902136802673, '85': 0.5606207847595215, '86': 0.559485673904419, '87': 0.5586066842079163, '88': 0.5591351985931396, '89': 0.5608684420585632, '90': 0.56117182970047, '91': 0.5601005554199219, '92': 0.5593980550765991, '93': 0.5588566660881042, '94': 0.5628477931022644, '95': 0.5779061913490295}}
+TimeSeriesTransformer2026_12_15_03_42_32_675947

@@ -1,0 +1,37 @@
+diff --git a/data_loading/standard_dataset.py b/data_loading/standard_dataset.py
+index 6d8fc82..e1678b7 100644
+--- a/data_loading/standard_dataset.py
++++ b/data_loading/standard_dataset.py
+@@ -132,7 +132,7 @@ class StandardDataset(Dataset, ABC):
+                     day_context = generate_cyclical_time_value(prediction_datetime.hour, DAY_IN_HOURS)
+                     #week_context = generate_cyclical_time_value(
+                     #    prediction_datetime.weekday(), WEEK_IN_DAYS)
+-                    year_context = generate_cyclical_time_value(prediction_datetime.weekofyear, 53)
++                    year_context = generate_cyclical_time_value(prediction_datetime.isocalendar()[1], 53)
+ 
+                 calendar = BadenWurttemberg()
+                 if self._is_single_time_point_prediction:
+diff --git a/data_loading/transformer_dataset.py b/data_loading/transformer_dataset.py
+index 9096add..96bfac5 100644
+--- a/data_loading/transformer_dataset.py
++++ b/data_loading/transformer_dataset.py
+@@ -95,15 +95,16 @@ class TransformerDataset(Dataset, ABC):
+             # hour of week context:
+             #hour_of_the_week_context = generate_cyclical_time_value(
+             #    convert_datetime_to_hour_of_the_week(time_stamp), 168)
+-            week_of_the_year_context = generate_cyclical_time_value(time_stamp.weekofyear, 53)
++            week_of_the_year_context = generate_cyclical_time_value(time_stamp.isocalendar()[1], 53)  # pandas-2 fix: weekofyear removed
+ 
+             calendar = BadenWurttemberg()
+             is_workday_context = calendar.is_working_day(time_stamp)
+             is_holiday_context = calendar.is_holiday(time_stamp)
+             is_previous_day_workday_context = calendar.is_working_day(time_stamp - datetime.timedelta(days=1))
+             is_next_day_workday_context = calendar.is_working_day(time_stamp + datetime.timedelta(days=1))
+-            is_christmas_time = datetime.date.fromisoformat(str(time_stamp.year) + '-12-23') < time_stamp \
+-                                < datetime.date.fromisoformat(str(time_stamp.year) + '-12-28')
++            # pandas-2 fix: compare Timestamps, same meaning as the original date comparison
++            is_christmas_time = pd.Timestamp(str(time_stamp.year) + '-12-23', tz=time_stamp.tz) < time_stamp \
++                                < pd.Timestamp(str(time_stamp.year) + '-12-28', tz=time_stamp.tz)
+ 
+             row = [
+                 load_data_value,
